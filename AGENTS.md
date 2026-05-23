@@ -14,14 +14,26 @@ Package manager é **pnpm** (v9, engine-strict). Não use npm/yarn.
 
 ```
 src/
-  app/          # App Router (layout.tsx, page.tsx, globals.css)
+  app/
+    layout.tsx    # Root layout (Navbar + Footer globais)
+    page.tsx      # Homepage — compõe sections
+    globals.css   # Tema shadcn (oklch), Tailwind v4, dark mode
+    blog/         # Rota /blog (futuro)
   components/
-    ui/         # shadcn/ui components (apenas Button no momento)
+    layout/       # Navbar, Footer, ThemeToggle
+    sections/     # Hero, About, Skills, Projects, Contact
+    ui/           # shadcn/ui components (add com `pnpm dlx shadcn@latest add`)
+  data/
+    portfolio.ts  # Dados centralizados: personal, projects, skills, experience
   lib/
-    utils.ts    # cn() = clsx + tailwind-merge
+    utils.ts      # cn() = clsx + tailwind-merge
 ```
 
 Path alias: `@/` → `./src/*`.
+
+- Dados do portfólio ficam em `src/data/portfolio.ts` — editar só ali
+- Seções da homepage em `src/components/sections/`, importam dados do `portfolio.ts`
+- Componentes de layout (Navbar, Footer) em `src/components/layout/`
 
 ## Stack
 
@@ -46,3 +58,40 @@ Path alias: `@/` → `./src/*`.
 - Sem test runner configurado — nenhum teste para rodar.
 - Sem CI, pre-commit ou deploy configurado ainda.
 - `.npmrc` com `engine-strict=true` — Node >=20 e pnpm >=9 obrigatórios.
+
+## Roadmap
+
+### Fase 1 — Fundação (Layout & Tema)
+1. Limpar fontes (Geist como `--font-sans`, remover Inter)
+2. SEO global (`metadata`, `metadataBase`, Open Graph, JSON-LD)
+3. ThemeToggle (sistema + manual + persistência localStorage)
+4. Navbar responsiva (logo + seções + ThemeToggle, Sheet no mobile)
+5. Footer (redes sociais, copyright)
+
+### Fase 2 — Dados & Tipos
+6. Tipar `src/data/portfolio.ts` (interfaces `Personal`, `Project`, `Skill`, `Experience`)
+7. Popular com dados reais
+
+### Fase 3 — Seções (Homepage)
+8. Hero (nome, cargo, tagline, CTA)
+9. About (foto + bio)
+10. Skills (grid com ícones)
+11. Projects (cards, tags, filtro)
+12. Experience (timeline vertical)
+13. Contact (email/form + redes)
+
+### Fase 4 — Animações & Experiência
+14. Scroll reveal com framer-motion (`useInView`)
+15. Navegação suave entre seções
+16. Loading states (skeleton/Suspense)
+
+### Fase 5 — Performance & Acessibilidade
+17. `next/image` otimizado (priority no Hero)
+18. Acessibilidade (roles, labels, skip-to-content)
+19. Bundle analysis (`@next/bundle-analyzer`)
+20. Lighthouse 100
+
+### Fase 6 — Blog (futuro)
+21. Estrutura de posts (MDX ou CMS headless)
+22. Lista de posts com prévias
+23. Post individual com layout rico
