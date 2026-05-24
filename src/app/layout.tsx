@@ -54,7 +54,7 @@ export default function RootLayout({
   return (
     <html
       lang="pt-br"
-      className={cn("h-full", "antialiased", geistSans.variable, geistMono.variable, "font-sans")}
+      className={cn("dark", "h-full", "antialiased", geistSans.variable, geistMono.variable, "font-sans")}
     >
       <head>
         <script

@@ -1,6 +1,7 @@
 // Interfaces Section
 export interface Personal {
   name: string;
+  nickname: string;
   role: string;
   tagline: string;
   email: string;
@@ -30,6 +31,7 @@ export interface Experience {
 // Data Section
 export const personal: Personal = {
   name: "Gerson Lucas Silva Leite",
+  nickname: "G3rsonBR",
   role: "Desenvolvedor Web Full Stack",
   tagline: "Criando soluções com tecnologia",
   email: "gersons.br13@gmail.com",
