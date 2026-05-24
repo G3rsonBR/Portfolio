@@ -4,22 +4,24 @@ import { Button } from "@/components/ui/button"
 import { Sun, Moon } from "lucide-react"
 import { useEffect, useState } from "react"
 
-export function ThemeToggle() {
-  const [theme, setTheme] = useState<"light" | "dark">("dark")
-  
-  useEffect(() => {
+function getInitialTheme(): "light" | "dark" {
+  if (typeof window !== "undefined") {
     const stored = localStorage.getItem("theme") as "light" | "dark" | null
-    if (stored) {
-      setTheme(stored)
-      document.documentElement.classList.toggle("dark", stored === "dark")
-    }
-  }, [])
+    if (stored === "light" || stored === "dark") return stored
+  }
+  return "dark"
+}
+
+export function ThemeToggle() {
+  const [theme, setTheme] = useState<"light" | "dark">(getInitialTheme)
+
+  useEffect(() => {
+    document.documentElement.classList.toggle("dark", theme === "dark")
+    localStorage.setItem("theme", theme)
+  }, [theme])
 
   function toggle() {
-    const next = theme === "dark" ? "light" : "dark"
-    setTheme(next)
-    document.documentElement.classList.toggle("dark", next === "dark")
-    localStorage.setItem("theme", next)
+    setTheme((prev) => (prev === "dark" ? "light" : "dark"))
   }
 
   return (
@@ -27,4 +29,4 @@ export function ThemeToggle() {
       {theme === "dark" ? <Sun className="h-5 w-5" /> : <Moon className="h-5 w-5" />}
     </Button>
   )
-};
+}
