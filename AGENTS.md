@@ -62,7 +62,7 @@ Path alias: `@/` → `./src/*`.
 ## Roadmap
 
 ### Fase 1 — Fundação (Layout & Tema)
-1. Limpar fontes (Geist como `--font-sans`, remover Inter)
+1. ✅ Limpar fontes (Geist como `--font-sans`, remover Inter)
 2. SEO global (`metadata`, `metadataBase`, Open Graph, JSON-LD)
 3. ThemeToggle (sistema + manual + persistência localStorage)
 4. Navbar responsiva (logo + seções + ThemeToggle, Sheet no mobile)
