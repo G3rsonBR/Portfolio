@@ -7,6 +7,7 @@ export interface Personal {
   email: string;
   location: string;
   avatar: string;
+  bio: string[];
   socials: {
     github: string;
     linkedin: string;
@@ -37,6 +38,12 @@ export const personal: Personal = {
   email: "gersons.br13@gmail.com",
   location: "São Paulo, Brasil",
   avatar: "https://github.com/G3rsonBR.png",
+  bio: [
+    "Desenvolvedor e Analista de Sistemas apaixonado por tecnologia, Linux e soluções inteligentes.",
+    "Tenho foco em desenvolvimento web, automações e otimização de sistemas, sempre buscando unir lógica, performance e experiência do usuário.",
+    "Curioso por natureza, estou constantemente explorando novas ferramentas, frameworks e ideias — principalmente nas áreas de IA, software engineering e ambientes open source.",
+    "Além da tecnologia, gosto de design minimalista, games, música e projetos que misturam criatividade com inovação.",
+  ],
   socials: {
     github: "https://github.com/G3rsonBR",
     linkedin: "https://linkedin.com/in/G3rsonBR",

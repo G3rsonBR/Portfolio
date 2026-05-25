@@ -58,40 +58,44 @@ Path alias: `@/` → `./src/*`.
 - Sem test runner configurado — nenhum teste para rodar.
 - Sem CI, pre-commit ou deploy configurado ainda.
 - `.npmrc` com `engine-strict=true` — Node >=20 e pnpm >=9 obrigatórios.
+- Usar `next/image` com `remotePatterns` configurado em `next.config.ts` para avatares externos.
+- Tema minimalista neutro — **sem cores de acento**. Tudo grayscale via variáveis oklch com chroma 0.
+- Seções alternam fundo: `bg-background` (default) e `bg-neutral-100 dark:bg-neutral-900`.
+- Seções no desktop têm `min-h-screen`; no mobile apenas padding (`py-20`), exceto Hero com `min-h-[90dvh]`.
 
 ## Roadmap
 
 ### Fase 1 — Fundação (Layout & Tema)
 1. ✅ Limpar fontes (Geist como `--font-sans`, remover Inter)
-2. SEO global (`metadata`, `metadataBase`, Open Graph, JSON-LD)
-3. ThemeToggle (sistema + manual + persistência localStorage)
-4. Navbar responsiva (logo + seções + ThemeToggle, Sheet no mobile)
-5. Footer (redes sociais, copyright)
+2. ✅ SEO global (`metadata`, `metadataBase`, Open Graph, JSON-LD)
+3. ✅ ThemeToggle (sistema + manual + persistência localStorage)
+4. ✅ Navbar responsiva (logo + seções + ThemeToggle, Sheet no mobile)
+5. ✅ Footer (redes sociais, copyright)
 
 ### Fase 2 — Dados & Tipos
-6. Tipar `src/data/portfolio.ts` (interfaces `Personal`, `Project`, `Skill`, `Experience`)
-7. Popular com dados reais
+6. ✅ Tipar `src/data/portfolio.ts` (interfaces `Personal`, `Project`, `Skill`, `Experience`)
+7. ✅ Popular com dados reais
 
 ### Fase 3 — Seções (Homepage)
-8. Hero (nome, cargo, tagline, CTA)
-9. About (foto + bio)
-10. Skills (grid com ícones)
-11. Projects (cards, tags, filtro)
-12. Experience (timeline vertical)
-13. Contact (email/form + redes)
+8. ✅ Hero (typing effect entre name e nickname, CTAs com shadcn Button)
+9. ✅ About (foto + bio centralizada, grid desktop)
+10. ⬜ Skills (grid com ícones) — placeholder criado
+11. ⬜ Projects (cards, tags, filtro) — placeholder criado
+12. ⬜ Experience (timeline vertical) — placeholder criado
+13. ⬜ Contact (email/form + redes) — placeholder criado
 
 ### Fase 4 — Animações & Experiência
-14. Scroll reveal com framer-motion (`useInView`)
-15. Navegação suave entre seções
-16. Loading states (skeleton/Suspense)
+14. ⬜ Scroll reveal com framer-motion (`useInView`)
+15. ✅ Navegação suave entre seções (`scroll-smooth` no `<html>`)
+16. ⬜ Loading states (skeleton/Suspense)
 
 ### Fase 5 — Performance & Acessibilidade
-17. `next/image` otimizado (priority no Hero)
-18. Acessibilidade (roles, labels, skip-to-content)
-19. Bundle analysis (`@next/bundle-analyzer`)
-20. Lighthouse 100
+17. ✅ `next/image` otimizado (priority no Hero e About)
+18. ⬜ Acessibilidade (roles, labels, skip-to-content)
+19. ⬜ Bundle analysis (`@next/bundle-analyzer`)
+20. ⬜ Lighthouse 100
 
 ### Fase 6 — Blog (futuro)
-21. Estrutura de posts (MDX ou CMS headless)
-22. Lista de posts com prévias
-23. Post individual com layout rico
+21. ⬜ Estrutura de posts (MDX ou CMS headless)
+22. ⬜ Lista de posts com prévias
+23. ⬜ Post individual com layout rico
